@@ -1,0 +1,357 @@
+@use './tailwind.css';
+@use 'primeicons/primeicons.css';
+
+@media print {
+  .dark {
+    color-scheme: light !important;
+  }
+
+  .p-dialog,
+  .p-dialog-mask,
+  .p-component-overlay {
+    display: none !important;
+  }
+}
+
+html {
+  font-size: 15px;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol';
+  line-height: normal;
+  scroll-behavior: smooth;
+  overscroll-behavior: none;
+}
+
+// Leaflet override et custom classes
+.class-tooltip {
+  border-radius: 8px;
+  text-align: center;
+  padding: 12px;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  width: 200px;
+  white-space: pre-wrap;
+  @apply bg-white dark:bg-primary-900 dark:text-primary-300;
+}
+
+.custom-cluster {
+  background-color: #4f46e5;
+  color: white;
+  border-radius: 9999px;
+  padding: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.leaflet-contextmenu {
+  display: none;
+  box-shadow: 0 10px 20px rgba(#404040, 0.15);
+  -webkit-border-radius: 4px;
+  border-radius: 8px;
+  padding: 8px;
+  background-color: #fff;
+  cursor: default;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+}
+
+.leaflet-contextmenu a.leaflet-contextmenu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #222;
+  font-size: 12px;
+  line-height: 20px;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 8px 36px 8px 8px;
+
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.leaflet-contextmenu a.leaflet-contextmenu-item.over {
+  background-color: #f1f3f7;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.leaflet-contextmenu-icon {
+  display: flex;
+  align-items: center;
+  width: 24px;
+}
+
+.leaflet-overlay-pane svg {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animated-path {
+  animation: dash 20s linear infinite;
+  stroke-dasharray: 3 20;
+}
+
+.leaflet-tripday-pane-highlighting
+  .leaflet-marker-pane
+  .leaflet-marker-icon:not(.active-trip-place):not(.active-trip-marker) {
+  opacity: 0.55 !important;
+}
+
+.leaflet-tripday-pane-highlighting .leaflet-marker-pane .active-trip-place,
+.leaflet-tripday-pane-highlighting .leaflet-marker-pane .active-trip-marker {
+  opacity: 1 !important;
+  z-index: 1001 !important;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.routing-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.routing-badge-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  @apply text-primary-100;
+  @apply dark:text-primary-800;
+  @apply py-2 px-2;
+  @apply rounded-lg;
+  @apply font-medium;
+  @apply whitespace-nowrap;
+}
+
+.routing-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  line-height: 1;
+  cursor: pointer;
+
+  i {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+}
+
+.route-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-animate {
+  animation: route-draw 2s ease-out forwards;
+}
+
+@keyframes route-draw {
+  from {
+    stroke-dasharray: 3000;
+    stroke-dashoffset: 3000;
+  }
+  to {
+    stroke-dasharray: 3000;
+    stroke-dashoffset: 0;
+  }
+}
+
+// Markers / Places custom classes
+.list-hover {
+  z-index: 9001 !important;
+
+  .custom-cluster {
+    background-color: red;
+  }
+
+  .marker-anchor {
+    z-index: 9005 !important;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 3px solid #222 !important;
+    box-shadow:
+      0 0 0 3px rgba(15, 15, 35, 0.25),
+      0 4px 12px rgba(22, 22, 22, 0.25);
+  }
+}
+
+.place-box-dialog {
+  z-index: 999;
+  min-height: 100px;
+  max-height: 800px;
+  width: 95%;
+  max-width: 1200px;
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: none;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-end;
+
+  &-content {
+    position: relative;
+    padding: 2rem;
+    border-radius: 8px 8px 0 0;
+    width: 100%;
+  }
+}
+
+.color-bg-opacity {
+  background: color-mix(in srgb, var(--color-bg-opacity) 10%, transparent);
+  color: var(--color-bg-opacity);
+}
+
+.dark .color-bg-opacity {
+  background: color-mix(in srgb, var(--color-bg-opacity) 20%, transparent);
+}
+
+// Animations
+@keyframes slide-x {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-x-no-opacity {
+  0% {
+    transform: translateX(-20px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-y {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-y-centered-x {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes slide-from-y {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-y-no-opacity {
+  0% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.slide-x {
+  animation: slide-x 0.3s both normal;
+}
+
+.slide-x-no-opacity {
+  animation: slide-x-no-opacity 0.3s both normal;
+}
+
+.a-slide-x {
+  animation: slide-x 0.3s both reverse;
+}
+
+.slide-y {
+  animation: slide-y 0.3s both normal;
+}
+
+.a-slide-y {
+  animation: slide-y 0.3s both reverse;
+}
+
+.slide-from-y {
+  animation: slide-from-y 0.3s both normal;
+}
+
+.a-slide-from-y {
+  animation: slide-from-y 0.3s both reverse;
+}
+
+.slide-y-no-opacity {
+  animation: slide-y-no-opacity 0.3s both normal;
+}
+
+.a-slide-y-no-opacity {
+  animation: slide-y-no-opacity 0.3s both reverse;
+}
+
+.slide-y-centered-x {
+  animation: slide-y-centered-x 0.3s both normal;
+}
+
+.a-slide-y-centered-x {
+  animation: slide-y-centered-x 0.3s both reverse;
+}
+
+// https://github.com/primefaces/primeng/issues/17089...
+.p-inputgroup .p-floatlabel p-inputmask input {
+  width: 100%;
+}
